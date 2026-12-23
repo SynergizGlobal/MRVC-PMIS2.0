@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { authenticate } from '../data/users.js';
+import { useNavigate } from 'react-router';
 
 function TrainLottieLoader() {
   const containerRef = useRef(null);
@@ -45,6 +46,7 @@ export default function Login({ onLogin }) {
   const [remember, setRemember] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -64,6 +66,7 @@ export default function Login({ onLogin }) {
       setLoading(false);
       if (user) {
         onLogin(user, remember);
+        navigate('/dashboard');
       } else {
         setError('Invalid username or password.');
       }

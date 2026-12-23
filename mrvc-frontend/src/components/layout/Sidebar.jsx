@@ -6,14 +6,14 @@ import {
 } from 'lucide-react';
 
 const navItems = [
-  { key: 'dashboard',   label: 'Dashboard',    icon: <LayoutDashboard size={18} /> },
-  { key: 'projects',    label: 'Projects',      icon: <FolderOpen size={18} /> },
-  { key: 'billing',     label: 'E-Billing',     icon: <FileText size={18} /> },
-  { key: 'financial',   label: 'Financial',     icon: <TrendingUp size={18} /> },
-  { key: 'contracts',   label: 'Contracts',     icon: <FileSignature size={18} /> },
-  { key: 'vendors',     label: 'Vendors',       icon: <Users size={18} /> },
-  { key: 'hr',          label: 'HR',            icon: <BriefcaseBusiness size={18} /> },
-  { key: 'reports',     label: 'Reports',       icon: <BarChart3 size={18} /> },
+  { key: 'dashboard', label: 'Dashboard', icon: <LayoutDashboard size={18} /> },
+  { key: 'projects', label: 'Projects', icon: <FolderOpen size={18} /> },
+  { key: 'billing', label: 'E-Billing', icon: <FileText size={18} /> },
+  { key: 'financial', label: 'Financial', icon: <TrendingUp size={18} /> },
+  { key: 'contracts', label: 'Contracts', icon: <FileSignature size={18} /> },
+  { key: 'vendors', label: 'Vendors', icon: <Users size={18} /> },
+  { key: 'hr', label: 'HR', icon: <BriefcaseBusiness size={18} /> },
+  { key: 'reports', label: 'Reports', icon: <BarChart3 size={18} /> },
 ];
 
 export default function Sidebar({ active, onChange, allowedModules, collapsed, onToggle, user, onLogout }) {
@@ -22,27 +22,33 @@ export default function Sidebar({ active, onChange, allowedModules, collapsed, o
   return (
     <aside className={`h-screen bg-[#084192] border-r border-[#063a7d] flex flex-col transition-all duration-300 shadow-sm z-20 ${collapsed ? 'w-16' : 'w-64'}`}>
       {/* Logo */}
-      <div className={`flex flex-col items-center bg-white border-b border-gray-200 min-h-[64px] ${
-        collapsed ? 'gap-1 px-1 py-2' : 'gap-1.5 px-4 py-2'
-      }`}>
-        <div className="text-center">
-          <p className={`font-bold text-[#084192] leading-tight ${collapsed ? 'text-[9px]' : 'text-xs'}`}>MRVC</p>
-          <p className={`text-gray-500 leading-tight ${collapsed ? 'text-[9px]' : 'text-xs'}`}>PMIS</p>
-        </div>
-        <div className={`flex items-center ${collapsed ? 'flex-col gap-1' : 'w-full gap-2'}`}>
-          <img
-            src="/images/mrvclogo-transparent.png"
-            alt="MRVC"
-            className={`object-contain flex-shrink-0 ${collapsed ? 'h-7 w-7' : 'h-9 w-9'}`}
-          />
-          <button
-            onClick={onToggle}
-            className={`sidebar-toggle p-1 rounded-lg hover:bg-gray-100 text-gray-500 flex-shrink-0 ${collapsed ? '' : 'ml-auto'}`}
-            title="Toggle sidebar"
-          >
-            <Menu size={18} />
-          </button>
-        </div>
+      <div
+        className={`flex h-16 shrink-0 items-center border-b border-gray-200 bg-white ${collapsed ? 'justify-center gap-0.5 px-1' : 'gap-3 px-4'
+          }`}
+      >
+        <img
+          src="/images/mrvclogo-transparent.png"
+          alt={collapsed ? 'MRVC PMIS' : ''}
+          className={`shrink-0 object-contain ${collapsed ? 'h-6 w-6' : 'h-9 w-9'
+            }`}
+        />
+
+        {!collapsed && (
+          <div className="min-w-0 flex-1 leading-tight">
+            <p className="text-sm font-bold text-[#084192]">MRVC</p>
+            <p className="text-xs text-gray-500">PMIS</p>
+          </div>
+        )}
+
+        <button
+          type="button"
+          onClick={onToggle}
+          aria-expanded={!collapsed}
+          aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          className="sidebar-toggle inline-flex h-8 w-7 shrink-0 items-center justify-center rounded-lg text-gray-500 hover:bg-gray-100"
+        >
+          <Menu size={18} aria-hidden="true" />
+        </button>
       </div>
 
       {/* Nav */}
