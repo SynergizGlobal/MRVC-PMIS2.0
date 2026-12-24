@@ -1,0 +1,27 @@
+{
+  "name": "mrvc-pmis2.0",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "concurrently --kill-others --names BACKEND,FRONTEND --prefix-colors blue,green \"mvn -f mrvc-backend/pom.xml spring-boot:run\" \"npm --prefix mrvc-frontend run dev\"",
+    "backend": "mvn -f mrvc-backend/pom.xml spring-boot:run",
+    "frontend": "npm --prefix mrvc-frontend run dev"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SynergizGlobal/MRVC-PMIS2.0.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/SynergizGlobal/MRVC-PMIS2.0/issues"
+  },
+  "homepage": "https://github.com/SynergizGlobal/MRVC-PMIS2.0#readme",
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
